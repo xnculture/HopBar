@@ -4,6 +4,12 @@ macOS 상단바에 CPU · 메모리 · 디스크 사용률을 보여주는 가�
 
 ![HopBar 상단바 화면](docs/screenshot.png)
 
+## 설치
+
+**[HopBar.dmg 내려받기 (최신 릴리스)](https://github.com/xnculture/HopBar/releases/latest/download/HopBar.dmg)**
+
+DMG를 열고 HopBar를 응용 프로그램 폴더로 끌어다 놓은 뒤 실행합니다. 처음 열 때 경고가 뜨면 아래 [배포한 앱을 처음 열 때](#배포한-앱을-처음-열-때)를 참고하세요. 이전 버전과 릴리스 노트는 [릴리스 페이지](https://github.com/xnculture/HopBar/releases)에 있습니다.
+
 ## 기능
 
 - **CPU / MEM / SSD 사용률**: 작은 라벨 아래 굵은 숫자로 표시하고 항목 사이를 구분선으로 나눕니다. 표시할 항목은 메뉴에서 켜고 끌 수 있습니다.
@@ -25,7 +31,7 @@ CPU와 메모리는 2초마다, 디스크는 30초마다 갱신합니다. 메모
 - Apple Silicon 또는 Intel Mac
 - 빌드하려면 Xcode Command Line Tools (`xcode-select --install`)
 
-## 빌드와 설치
+## 소스에서 빌드
 
 ```sh
 ./build.sh        # 빌드해서 ~/Applications/HopBar.app 에 설치하고 실행
