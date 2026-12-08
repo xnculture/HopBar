@@ -44,10 +44,27 @@ CPU와 메모리는 2초마다, 디스크는 30초마다 갱신합니다. 메모
 
 ## 배포한 앱을 처음 열 때
 
-Apple 개발자 인증서로 서명·공증하지 않은 앱이라, 다른 Mac에서 내려받아 열면 "확인되지 않은 개발자" 경고가 뜹니다. 둘 중 하나로 열 수 있습니다.
+Apple 개발자 인증서로 서명·공증하지 않은 앱이라, 내려받아 처음 열면 macOS가 안전성을 확인할 수 없다며 실행을 막습니다. 이 경고 창에는 여는 버튼이 없으므로 아래 둘 중 하나로 허용해야 합니다. 한 번 허용하면 그 Mac에서는 다시 묻지 않습니다.
 
-- 한 번 열기를 시도한 뒤 시스템 설정 > 개인정보 보호 및 보안 맨 아래의 **그래도 열기**를 누릅니다.
-- 또는 터미널에서 `xattr -dr com.apple.quarantine /Applications/HopBar.app` 을 실행합니다.
+### 방법 1: 시스템 설정에서 "그래도 열기"
+
+1. DMG에서 HopBar를 응용 프로그램 폴더로 옮깁니다.
+2. HopBar를 실행합니다. 경고 창이 뜨면 **완료**를 누릅니다. "휴지통으로 이동"은 누르지 마세요.
+3. 시스템 설정 > **개인정보 보호 및 보안**을 열고 맨 아래 "보안" 항목까지 내립니다.
+4. "HopBar이(가) 차단되었습니다" 옆의 **그래도 열기**를 누르고 암호나 Touch ID로 확인합니다.
+5. 다시 뜨는 창에서 **열기**를 누릅니다.
+
+"그래도 열기" 버튼은 실행을 시도한 뒤 약 1시간 동안만 보입니다. 보이지 않으면 2번부터 다시 하세요.
+
+### 방법 2: 터미널에서 한 줄로 허용
+
+HopBar를 응용 프로그램 폴더로 옮긴 뒤 터미널에서 실행합니다.
+
+```sh
+xattr -dr com.apple.quarantine /Applications/HopBar.app
+```
+
+이후 평소처럼 열면 됩니다. 경고 문구가 "손상되었기 때문에 열 수 없습니다"로 나올 때도 이 방법으로 해결됩니다.
 
 ## 라이선스
 
@@ -99,10 +116,27 @@ The source is a single file, `main.swift`.
 
 ### Opening the app for the first time
 
-The app is not signed and notarized with an Apple Developer certificate, so macOS warns about an unverified developer when you open a downloaded copy. Either of these gets past it:
+The app is not signed and notarized with an Apple Developer certificate, so macOS blocks a downloaded copy the first time you open it, saying it cannot verify that the app is safe. That warning has no button to open the app, so allow it with one of the two methods below. Once allowed, that Mac does not ask again.
 
-- Try to open the app once, then click **Open Anyway** at the bottom of System Settings > Privacy & Security.
-- Or run `xattr -dr com.apple.quarantine /Applications/HopBar.app` in Terminal.
+#### Method 1: "Open Anyway" in System Settings
+
+1. Drag HopBar from the DMG into the Applications folder.
+2. Launch HopBar. When the warning appears, click **Done**. Do not click "Move to Trash".
+3. Open System Settings > **Privacy & Security** and scroll down to the "Security" section at the bottom.
+4. Click **Open Anyway** next to the message that HopBar was blocked, then confirm with your password or Touch ID.
+5. Click **Open** in the dialog that appears.
+
+The "Open Anyway" button is only shown for about an hour after you try to open the app. If it is missing, start again from step 2.
+
+#### Method 2: one command in Terminal
+
+After moving HopBar into the Applications folder, run this in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/HopBar.app
+```
+
+Then open the app as usual. This also fixes the case where the warning says the app "is damaged and can't be opened".
 
 ### License
 
